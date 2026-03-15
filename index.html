@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Working Life | Vocabulary Quiz | Ms. Mai An ULIS</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== ROOT & RESET ===== */
+:root {
+  --primary: #4A00E0;
+  --secondary: #8E2DE2;
+  --teal: #00C9A7;
+  --accent: #FDCB6E;
+  --orange: #e17055;
+  --correct: #00D26A;
+  --wrong: #FF4757;
+  --text-dark: #1e1b4b;
+  --text-mid: #5b5b8b;
+  --card-bg: rgba(255,255,255,0.97);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #3b00b5, #6d28d9, #0891b2, #059669);
+  background-size: 400% 400%;
+  animation: gradientShift 14s ease infinite;
+  overflow: hidden;
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* Floating emoji pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Ctext x='10' y='65' font-size='44' opacity='0.06'%3E%F0%9F%92%BC%3C/text%3E%3Ctext x='140' y='155' font-size='40' opacity='0.06'%3E%F0%9F%93%8A%3C/text%3E%3Ctext x='50' y='240' font-size='46' opacity='0.06'%3E%F0%9F%8F%A2%3C/text%3E%3Ctext x='200' y='60' font-size='38' opacity='0.05'%3E%F0%9F%96%8A%3C/text%3E%3Ctext x='170' y='260' font-size='36' opacity='0.05'%3E%E2%9C%8F%EF%B8%8F%3C/text%3E%3C/svg%3E");
+  background-size: 280px 280px;
+  animation: floatPattern 28s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: overlay;
+}
+@keyframes floatPattern {
+  from { background-position: 0 0; }
+  to   { background-position: 280px 280px; }
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 10px 20px 8px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+}
+.header h1 {
+  font-size: 1.2rem; font-weight: 900; color: #fff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  letter-spacing: 0.3px;
+}
+.header .meta {
+  font-size: 0.75rem; color: rgba(255,255,255,0.85); margin-top: 2px;
+}
+.header .meta strong { color: #FDCB6E; }
+
+/* ===== CONTROL BAR ===== */
+.control-bar {
+  position: relative; z-index: 10;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 7px 20px 10px;
+  background: rgba(255,255,255,0.09);
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+.btn-timer-start {
+  background: linear-gradient(135deg, #FDCB6E, #e17055);
+  color: white; border: none;
+  padding: 7px 20px; border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(225,112,85,0.45);
+  transition: transform 0.2s;
+}
+.btn-timer-start:hover { transform: scale(1.06); }
+.timer-display {
+  font-size: 1.55rem; font-weight: 900; color: white; min-width: 78px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3); text-align: center; display: none;
+}
+.timer-display.show { display: block; }
+.timer-display.urgent { color: #FF4757; animation: pulseTimer 0.6s infinite; }
+@keyframes pulseTimer { 0%,100%{opacity:1;} 50%{opacity:0.45;} }
+.btn-pause {
+  background: rgba(255,255,255,0.22); color: white;
+  border: 2px solid rgba(255,255,255,0.45);
+  padding: 5px 15px; border-radius: 14px;
+  font-family: 'Nunito', sans-serif; font-size: 0.78rem; font-weight: 700;
+  cursor: pointer; display: none; transition: background 0.2s;
+}
+.btn-pause.show { display: block; }
+.btn-pause:hover { background: rgba(255,255,255,0.38); }
+.live-score-badge {
+  background: rgba(255,255,255,0.2); color: white;
+  padding: 5px 14px; border-radius: 14px;
+  font-size: 0.8rem; font-weight: 800;
+  border: 1.5px solid rgba(255,255,255,0.35);
+}
+.live-score-badge span { color: #FDCB6E; }
+/* Progress bar */
+.progress-bar-wrap {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: rgba(255,255,255,0.15);
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00D26A, #FDCB6E, #e17055);
+  width: 0%; transition: width 0.5s ease; border-radius: 2px;
+}
+
+/* ===== MAIN SPLIT SCREEN ===== */
+.main-wrapper {
+  position: relative; z-index: 5;
+  display: flex;
+  height: calc(100vh - 108px);
+  overflow: hidden;
+}
+
+/* ===== LEFT PANEL ===== */
+.left-panel {
+  width: 44%; overflow-y: auto; padding: 14px 14px 20px;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.35) transparent;
+}
+.left-panel::-webkit-scrollbar { width: 5px; }
+.left-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.35); border-radius: 3px; }
+
+/* ===== RIGHT PANEL ===== */
+.right-panel {
+  width: 56%; overflow-y: auto; padding: 14px 14px 20px;
+  border-left: 2px solid rgba(255,255,255,0.2);
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.35) transparent;
+}
+.right-panel::-webkit-scrollbar { width: 5px; }
+.right-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.35); border-radius: 3px; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card-bg); border-radius: 20px;
+  padding: 16px 18px; margin-bottom: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.13);
+}
+.card-title {
+  font-size: 0.92rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.badge {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white; font-size: 0.68rem; padding: 2px 10px;
+  border-radius: 10px; font-weight: 700;
+}
+.badge-accent {
+  background: linear-gradient(135deg, #FDCB6E, #e17055);
+  color: white; font-size: 0.68rem; padding: 2px 10px;
+  border-radius: 10px; font-weight: 700;
+}
+
+/* Passage text & blanks */
+.passage-text {
+  font-size: 0.87rem; line-height: 1.85; color: var(--text-dark); font-weight: 600;
+}
+.blank-hl {
+  display: inline-block; min-width: 90px; padding: 1px 6px;
+  border-bottom: 2.5px dashed #a78bfa;
+  color: var(--primary); font-weight: 800; text-align: center;
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  border-radius: 4px;
+}
+.blank-hl.filled {
+  color: #065f46; border-bottom: 2.5px solid var(--correct);
+  background: rgba(0,210,106,0.1); border-radius: 6px;
+}
+
+/* Word bank */
+.word-bank {
+  margin-top: 12px; padding: 9px 13px;
+  background: linear-gradient(135deg, rgba(74,0,224,0.07), rgba(0,201,167,0.07));
+  border-radius: 12px; border: 1.5px dashed rgba(74,0,224,0.28);
+}
+.word-bank-label {
+  font-size: 0.72rem; font-weight: 800; color: var(--primary);
+  text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 7px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white; padding: 3px 12px; border-radius: 14px;
+  font-size: 0.78rem; font-weight: 700;
+  box-shadow: 0 2px 7px rgba(74,0,224,0.28);
+}
+
+/* Translation */
+.btn-translate {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 11px;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: white; border: none; padding: 6px 16px; border-radius: 14px;
+  font-family: 'Nunito', sans-serif; font-size: 0.78rem; font-weight: 700;
+  cursor: pointer; box-shadow: 0 3px 10px rgba(124,58,237,0.38);
+  transition: transform 0.2s;
+}
+.btn-translate:hover { transform: scale(1.04); }
+.trans-box {
+  display: none; margin-top: 9px; padding: 11px 13px;
+  background: linear-gradient(135deg, rgba(167,139,250,0.13), rgba(124,58,237,0.08));
+  border-radius: 12px; border-left: 4px solid #7c3aed;
+  font-size: 0.82rem; line-height: 1.72; color: #3b1f6a;
+  font-style: italic;
+}
+.trans-box.show { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(-6px);} to{opacity:1;transform:translateY(0);} }
+
+/* ===== GLOSSARY ===== */
+.glossary-title {
+  font-size: 0.95rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 13px; display: flex; align-items: center; gap: 8px;
+}
+.gtable { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+.gtable th {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white; padding: 8px 10px; text-align: left; font-weight: 800;
+}
+.gtable th:first-child { border-radius: 10px 0 0 0; }
+.gtable th:last-child  { border-radius: 0 10px 0 0; }
+.gtable td { padding: 7px 10px; border-bottom: 1px solid rgba(74,0,224,0.09); color: var(--text-dark); vertical-align: top; }
+.gtable tr:nth-child(even) td { background: rgba(74,0,224,0.04); }
+.gtable .w { font-weight: 800; color: var(--primary); }
+.gtable .p { color: #db6b2c; font-style: italic; font-weight: 600; white-space: nowrap; }
+
+/* ===== SECTION HEADER ===== */
+.sec-hdr {
+  font-size: 0.88rem; font-weight: 900; color: white;
+  text-shadow: 0 1px 5px rgba(0,0,0,0.25);
+  margin-bottom: 11px; padding: 8px 15px;
+  background: rgba(255,255,255,0.14);
+  border-radius: 14px; backdrop-filter: blur(4px);
+  border-left: 4px solid #FDCB6E;
+}
+
+/* ===== QUESTION CARDS ===== */
+.qcard {
+  background: var(--card-bg); border-radius: 18px;
+  padding: 14px 16px; margin-bottom: 12px;
+  box-shadow: 0 5px 22px rgba(0,0,0,0.1);
+  transition: transform 0.18s;
+}
+.qcard:hover { transform: translateY(-2px); }
+.q-num {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white; font-size: 0.7rem; font-weight: 900;
+  padding: 2px 10px; border-radius: 10px; margin-bottom: 7px;
+}
+.q-sent {
+  font-size: 0.85rem; line-height: 1.72; color: var(--text-dark);
+  font-weight: 600; margin-bottom: 10px;
+}
+.q-sent .qblank {
+  display: inline-block; min-width: 78px;
+  border-bottom: 2.5px dashed #a78bfa;
+  color: var(--primary); font-weight: 800; text-align: center; padding: 0 4px;
+}
+
+/* Options */
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.opt-btn {
+  display: block; width: 100%; padding: 8px 10px;
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+  border: 2px solid #c4b5fd; border-radius: 13px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.81rem; font-weight: 700; color: var(--text-dark);
+  cursor: pointer; text-align: left;
+  transition: all 0.18s;
+  box-shadow: 0 3px 8px rgba(74,0,224,0.07);
+}
+.opt-btn:hover:not(:disabled) {
+  transform: scale(1.03);
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  border-color: #7c3aed;
+  box-shadow: 0 5px 14px rgba(74,0,224,0.2);
+}
+.opt-btn.correct {
+  background: linear-gradient(135deg, #00D26A, #059669) !important;
+  border-color: #00D26A !important; color: white !important;
+  box-shadow: 0 5px 15px rgba(0,210,106,0.4) !important;
+}
+.opt-btn.wrong {
+  background: linear-gradient(135deg, #FF4757, #c0392b) !important;
+  border-color: #FF4757 !important; color: white !important;
+  animation: shake 0.42s ease;
+  box-shadow: 0 5px 15px rgba(255,71,87,0.4) !important;
+}
+.opt-btn:disabled { cursor: not-allowed; }
+@keyframes shake {
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-5px);}
+  40%{transform:translateX(6px);}
+  60%{transform:translateX(-4px);}
+  80%{transform:translateX(4px);}
+}
+
+/* ===== EXPLANATION BOX ===== */
+.exp-box {
+  display: none; margin-top: 9px; padding: 11px 13px;
+  background: linear-gradient(135deg, rgba(253,203,110,0.12), rgba(0,201,167,0.1));
+  border-radius: 13px; border-left: 4px solid var(--accent);
+  font-size: 0.78rem; line-height: 1.65; color: var(--text-dark);
+}
+.exp-box.show { display: block; animation: fadeIn 0.3s ease; }
+.exp-box h4 {
+  font-size: 0.8rem; font-weight: 900; color: var(--orange); margin-bottom: 7px;
+}
+.vocab-row { display: flex; gap: 5px; margin: 2px 0; font-size: 0.77rem; }
+.vocab-row strong { color: var(--primary); min-width: 105px; display: inline-block; }
+.vocab-row em { color: var(--orange); font-style: italic; }
+.trans-line {
+  margin: 7px 0; padding: 6px 10px;
+  background: rgba(124,58,237,0.09); border-radius: 8px;
+  font-style: italic; color: #3b1f6a;
+}
+.why-ok {
+  margin-top: 6px; padding: 7px 10px;
+  background: rgba(0,210,106,0.1); border-radius: 8px;
+  border-left: 3px solid var(--correct); font-size: 0.77rem;
+}
+.why-no {
+  margin-top: 5px; padding: 6px 10px;
+  background: rgba(255,71,87,0.08); border-radius: 8px;
+  border-left: 3px solid var(--wrong); font-size: 0.76rem;
+}
+
+/* ===== SUBMIT ===== */
+.submit-area { padding: 14px 14px 22px; text-align: center; }
+.btn-submit {
+  background: linear-gradient(135deg, #FDCB6E, #e17055, #c0392b);
+  color: white; border: none;
+  padding: 14px 46px; border-radius: 30px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem; font-weight: 900; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(225,112,85,0.5);
+  transition: all 0.2s; letter-spacing: 0.4px;
+}
+.btn-submit:hover { transform: scale(1.06); box-shadow: 0 12px 30px rgba(225,112,85,0.6); }
+
+/* ===== TIMER MESSAGE ===== */
+.timer-msg {
+  display: none; position: fixed;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  background: white; border-radius: 22px; padding: 24px 30px;
+  max-width: 390px; width: 90%; text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3); z-index: 1500;
+  animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.timer-msg.show { display: block; }
+.timer-msg h3 { font-size: 1.05rem; font-weight: 900; color: var(--orange); margin-bottom: 9px; }
+.timer-msg p  { font-size: 0.83rem; line-height: 1.65; color: var(--text-mid); }
+.btn-dismiss {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #FDCB6E, #e17055);
+  color: white; border: none; padding: 8px 24px; border-radius: 20px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; cursor: pointer;
+  font-size: 0.84rem; box-shadow: 0 3px 10px rgba(225,112,85,0.4);
+}
+
+/* ===== RESULTS MODAL ===== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.58); z-index: 2000;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(8px);
+}
+.modal-overlay.show { display: flex; }
+.modal-box {
+  background: white; border-radius: 26px; padding: 32px 36px;
+  max-width: 480px; width: 92%; text-align: center;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.32);
+  animation: popIn 0.45s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative; overflow: hidden;
+}
+@keyframes popIn { from{transform:scale(0.4);opacity:0;} to{transform:scale(1);opacity:1;} }
+.modal-box::before {
+  content: ''; position: absolute; top:0; left:0; right:0; height: 7px;
+  background: linear-gradient(90deg, var(--primary), var(--teal), var(--accent), var(--orange));
+}
+.modal-emoji { font-size: 3.2rem; margin-top: 6px; }
+.modal-score {
+  font-size: 3.8rem; font-weight: 900; margin: 12px 0 6px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.modal-title  { font-size: 1.25rem; font-weight: 900; color: var(--text-dark); margin-bottom: 6px; }
+.modal-msg    { font-size: 0.86rem; color: var(--text-mid); line-height: 1.65; margin: 8px 0 16px; }
+.modal-stats  { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 14px 0; }
+.mstat { background: linear-gradient(135deg, rgba(74,0,224,0.07), rgba(0,201,167,0.07)); border-radius: 14px; padding: 11px; }
+.mstat .sn { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+.mstat .sl { font-size: 0.7rem; color: var(--text-mid); font-weight: 700; }
+.btn-close-modal {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white; border: none; padding: 12px 36px; border-radius: 24px;
+  font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 800;
+  cursor: pointer; box-shadow: 0 6px 20px rgba(74,0,224,0.38);
+  transition: transform 0.2s; margin-top: 6px;
+}
+.btn-close-modal:hover { transform: scale(1.05); }
+
+/* ===== CONFETTI ===== */
+.cpce {
+  position: fixed; border-radius: 2px; opacity: 0;
+  pointer-events: none; z-index: 9999;
+  animation: cfFall var(--dur,1.4s) ease-out var(--delay,0s) forwards;
+}
+@keyframes cfFall {
+  0%  { transform: translateY(-10px) rotate(0deg) scale(1); opacity: 1; }
+  100%{ transform: translateY(320px) rotate(760deg) scale(0.6); opacity: 0; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  body { overflow: auto; }
+  .main-wrapper { flex-direction: column; height: auto; overflow: visible; }
+  .left-panel, .right-panel { width: 100%; height: auto; overflow-y: visible; }
+  .right-panel { border-left: none; border-top: 2px solid rgba(255,255,255,0.2); }
+  .opts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <h1>📋 Daily Working Life &nbsp;–&nbsp; Vocabulary Quiz</h1>
+  <div class="meta">👩‍🏫 Giáo viên tạo: <strong>Ms. Mai An ULIS</strong> &nbsp;|&nbsp; Chủ đề: Từ vựng Nghề nghiệp &amp; Công việc &nbsp;|&nbsp; 15 câu điền từ</div>
+</div>
+
+<!-- ===== CONTROL BAR ===== -->
+<div class="control-bar">
+  <button class="btn-timer-start" id="btnStart" onclick="startTimer()">⏱️ BẮT ĐẦU TÍNH GIỜ LÀM BÀI</button>
+  <div class="timer-display" id="timerDisp">10:00</div>
+  <button class="btn-pause" id="btnPause" onclick="togglePause()">⏸️ Tạm dừng</button>
+  <div class="live-score-badge">Đã làm: <span id="liveScore">0</span>/15 &nbsp;✅ <span id="liveCorrect">0</span></div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="pgBar"></div>
+  </div>
+</div>
+
+<!-- ===== MAIN SPLIT SCREEN ===== -->
+<div class="main-wrapper">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+
+    <!-- PASSAGE 1 -->
+    <div class="card">
+      <div class="card-title">📖 Bài đọc 1 <span class="badge">Daily Working Life</span></div>
+      <div class="passage-text">
+        Every morning, I have to <span class="blank-hl" id="b1">(1)&nbsp;_____</span> to the city center by train. It's a long journey, but it's a necessary part of my <span class="blank-hl" id="b2">(2)&nbsp;_____</span>. I work as a marketing executive in a large advertising <span class="blank-hl" id="b3">(3)&nbsp;_____</span>. My <span class="blank-hl" id="b4">(4)&nbsp;_____</span> is very supportive, and I feel like a valued member of the <span class="blank-hl" id="b5">(5)&nbsp;_____</span>.
+      </div>
+      <div class="word-bank">
+        <div class="word-bank-label">📦 Word Bank</div>
+        <div class="chips">
+          <span class="chip">commute</span><span class="chip">job</span><span class="chip">firm</span><span class="chip">employer</span><span class="chip">staff</span>
+        </div>
+      </div>
+      <button class="btn-translate" onclick="toggleTrans('t1',this)">🌟 Mở dịch đoạn này</button>
+      <div class="trans-box" id="t1">
+        <strong>📌 Bản dịch đầy đủ:</strong><br>
+        Mỗi buổi sáng, tôi phải <em>đi làm</em> vào trung tâm thành phố bằng tàu hỏa. Đó là một chuyến đi dài, nhưng đó là một phần cần thiết trong <em>công việc</em> của tôi. Tôi làm việc với tư cách là giám đốc marketing tại một <em>công ty</em> quảng cáo lớn. <em>Người sử dụng lao động</em> của tôi rất hỗ trợ, và tôi cảm thấy mình là một thành viên có giá trị trong <em>đội ngũ nhân viên</em>.
+      </div>
+    </div>
+
+    <!-- PASSAGE 2 -->
+    <div class="card">
+      <div class="card-title">📖 Bài đọc 2 <span class="badge">Rewards &amp; Future Planning</span></div>
+      <div class="passage-text">
+        At my current office, I receive a competitive monthly <span class="blank-hl" id="b6">(6)&nbsp;_____</span>. If I stay late to finish a project, I can earn <span class="blank-hl" id="b7">(7)&nbsp;_____</span> pay. My goal is to work hard and get a <span class="blank-hl" id="b8">(8)&nbsp;_____</span> to a managerial position next year. This would allow me to save more money for my <span class="blank-hl" id="b9">(9)&nbsp;_____</span> so that I can live comfortably when I finally <span class="blank-hl" id="b10">(10)&nbsp;_____</span> at age 65.
+      </div>
+      <div class="word-bank">
+        <div class="word-bank-label">📦 Word Bank</div>
+        <div class="chips">
+          <span class="chip">salary</span><span class="chip">overtime</span><span class="chip">promotion</span><span class="chip">pension</span><span class="chip">retire</span>
+        </div>
+      </div>
+      <button class="btn-translate" onclick="toggleTrans('t2',this)">🌟 Mở dịch đoạn này</button>
+      <div class="trans-box" id="t2">
+        <strong>📌 Bản dịch đầy đủ:</strong><br>
+        Tại văn phòng hiện tại của tôi, tôi nhận được mức <em>lương</em> hàng tháng cạnh tranh. Nếu tôi ở lại muộn để hoàn thành một dự án, tôi có thể kiếm được tiền <em>làm thêm giờ</em>. Mục tiêu của tôi là làm việc chăm chỉ và được <em>thăng chức</em> lên vị trí quản lý vào năm tới. Điều này sẽ cho phép tôi tiết kiệm thêm tiền cho <em>quỹ hưu trí</em> của mình, để tôi có thể sống thoải mái khi cuối cùng tôi <em>nghỉ hưu</em> ở tuổi 65.
+      </div>
+    </div>
+
+    <!-- PASSAGE 3 -->
+    <div class="card">
+      <div class="card-title">📖 Bài đọc 3 <span class="badge">Changes in the Workplace</span></div>
+      <div class="passage-text">
+        The local factory recently had to <span class="blank-hl" id="b11">(11)&nbsp;_____</span> fifty workers because they were closing down a production line. It was a difficult time for the <span class="blank-hl" id="b12">(12)&nbsp;_____</span> who lost their positions through no fault of their own. One worker decided to <span class="blank-hl" id="b13">(13)&nbsp;_____</span> from his part-time role earlier to start his own <span class="blank-hl" id="b14">(14)&nbsp;_____</span>. He hopes to <span class="blank-hl" id="b15">(15)&nbsp;_____</span> enough money to support his family while doing something he loves.
+      </div>
+      <div class="word-bank">
+        <div class="word-bank-label">📦 Word Bank</div>
+        <div class="chips">
+          <span class="chip">make redundant</span><span class="chip">employees</span><span class="chip">resign</span><span class="chip">business</span><span class="chip">earn</span>
+        </div>
+      </div>
+      <button class="btn-translate" onclick="toggleTrans('t3',this)">🌟 Mở dịch đoạn này</button>
+      <div class="trans-box" id="t3">
+        <strong>📌 Bản dịch đầy đủ:</strong><br>
+        Nhà máy địa phương gần đây đã phải <em>cho thôi việc</em> năm mươi công nhân vì họ đang đóng cửa một dây chuyền sản xuất. Đó là thời điểm khó khăn cho những <em>nhân viên</em> mất việc không phải do lỗi của họ. Một công nhân quyết định <em>từ chức</em> khỏi vai trò bán thời gian của mình sớm hơn để bắt đầu <em>kinh doanh</em> riêng. Anh ấy hy vọng <em>kiếm</em> đủ tiền để nuôi sống gia đình trong khi làm điều mình yêu thích.
+      </div>
+    </div>
+
+    <!-- GLOSSARY -->
+    <div class="card">
+      <div class="glossary-title">📚 Bảng Từ Vựng Học Thuật <span class="badge-accent">Glossary – B1–C1</span></div>
+      <table class="gtable">
+        <thead>
+          <tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="w">commute</td><td class="p">v / n</td><td>đi làm hàng ngày bằng phương tiện công cộng; chuyến đi làm</td></tr>
+          <tr><td class="w">executive</td><td class="p">n / adj</td><td>giám đốc điều hành; cấp lãnh đạo cao cấp</td></tr>
+          <tr><td class="w">firm</td><td class="p">n / adj</td><td>công ty (chuyên ngành: luật, quảng cáo, tài chính); vững chắc</td></tr>
+          <tr><td class="w">employer</td><td class="p">n</td><td>người sử dụng lao động; ông/bà chủ; công ty thuê mướn</td></tr>
+          <tr><td class="w">staff</td><td class="p">n (coll.)</td><td>đội ngũ nhân viên (danh từ tập thể); toàn bộ nhân sự</td></tr>
+          <tr><td class="w">competitive</td><td class="p">adj</td><td>có tính cạnh tranh; hấp dẫn so với thị trường</td></tr>
+          <tr><td class="w">salary</td><td class="p">n</td><td>lương (trả theo tháng hoặc năm); khác với "wage" (trả theo giờ)</td></tr>
+          <tr><td class="w">overtime</td><td class="p">n / adv</td><td>làm thêm giờ (ngoài giờ chính); tiền phụ cấp thêm giờ</td></tr>
+          <tr><td class="w">promotion</td><td class="p">n</td><td>sự thăng chức; thăng cấp lên vị trí cao hơn</td></tr>
+          <tr><td class="w">managerial</td><td class="p">adj</td><td>thuộc về quản lý; liên quan đến cấp điều hành</td></tr>
+          <tr><td class="w">pension</td><td class="p">n</td><td>lương hưu; quỹ hưu trí; tiền trợ cấp sau khi về hưu</td></tr>
+          <tr><td class="w">retire</td><td class="p">v</td><td>nghỉ hưu; về hưu (thường ở một độ tuổi nhất định)</td></tr>
+          <tr><td class="w">make redundant</td><td class="p">v phr</td><td>cho thôi việc do cắt giảm nhân sự (không phải lỗi nhân viên)</td></tr>
+          <tr><td class="w">employees</td><td class="p">n pl</td><td>nhân viên (số nhiều); những người lao động được thuê</td></tr>
+          <tr><td class="w">resign</td><td class="p">v</td><td>tự nguyện từ chức; tự nghỉ việc; xin thôi</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- end left panel -->
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div id="qContainer"></div>
+    <div class="submit-area">
+      <button class="btn-submit" onclick="submitQuiz()">🏁 NỘP BÀI &amp; XEM KẾT QUẢ</button>
+    </div>
+  </div>
+
+</div><!-- end main-wrapper -->
+
+<!-- Timer Message -->
+<div class="timer-msg" id="timerMsg">
+  <h3>⏰ Hết giờ rồi!</h3>
+  <p>Đã hết giờ làm bài. Bạn vẫn có thể tiếp tục làm, nhưng nhớ là trong phòng thi thật, bạn chỉ nên làm một bài như thế này trong 10 phút thôi nha.</p>
+  <button class="btn-dismiss" onclick="document.getElementById('timerMsg').classList.remove('show')">Tôi hiểu rồi! 👍</button>
+</div>
+
+<!-- Results Modal -->
+<div class="modal-overlay" id="resultsModal">
+  <div class="modal-box">
+    <div class="modal-emoji" id="mEmoji">🏆</div>
+    <div class="modal-score"  id="mScore">0/15</div>
+    <div class="modal-title"  id="mTitle">Kết quả</div>
+    <div class="modal-msg"    id="mMsg"></div>
+    <div class="modal-stats">
+      <div class="mstat"><div class="sn" id="sCor">0</div><div class="sl">✅ Câu đúng</div></div>
+      <div class="mstat"><div class="sn" id="sWrg">0</div><div class="sl">❌ Câu sai/bỏ</div></div>
+      <div class="mstat"><div class="sn" id="sPct">0%</div><div class="sl">📊 Tỷ lệ đúng</div></div>
+    </div>
+    <button class="btn-close-modal" onclick="document.getElementById('resultsModal').classList.remove('show')">🔄 Xem lại bài / Đóng</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+============================================================ */
+const QS = [
+  // ── PASSAGE 1 ──────────────────────────────────────────
+  { id:1, sec:1, blankId:'b1',
+    sent:'Every morning, I have to <span class="qblank">___</span> to the city center by train.',
+    ans:'commute',
+    opts:['commute','job','firm','employer','staff'],
+    exp:{
+      vocab:[
+        {w:'commute',  p:'v',  m:'đi làm hàng ngày (bằng phương tiện)'},
+        {w:'job',      p:'n',  m:'công việc, nghề nghiệp'},
+        {w:'firm',     p:'n',  m:'công ty (ngành chuyên biệt)'},
+        {w:'employer', p:'n',  m:'người sử dụng lao động, chủ'},
+        {w:'staff',    p:'n',  m:'đội ngũ nhân viên (tập thể)'},
+      ],
+      trans:'"Mỗi buổi sáng, tôi phải <u>đi làm</u> vào trung tâm thành phố bằng tàu hỏa."',
+      ok:'✅ Sau <strong>"have to"</strong> bắt buộc cần động từ nguyên mẫu (base verb). Trong 5 từ, chỉ duy nhất <strong>commute</strong> là động từ (= đi làm hàng ngày bằng phương tiện). Cụm "commute to the city center by train" hoàn toàn tự nhiên.',
+      no:'❌ Loại <strong>job, firm, employer, staff</strong> — tất cả là danh từ (nouns), không thể đứng sau "have to" làm vị ngữ chính của câu.',
+    }
+  },
+  { id:2, sec:1, blankId:'b2',
+    sent:'It\'s a long journey, but it\'s a necessary part of my <span class="qblank">___</span>.',
+    ans:'job',
+    opts:['commute','job','firm','employer','staff'],
+    exp:{
+      vocab:[
+        {w:'commute',  p:'v/n',m:'đi làm; chuyến đi làm'},
+        {w:'job',      p:'n',  m:'công việc, nghề nghiệp'},
+        {w:'firm',     p:'n',  m:'công ty'},
+        {w:'employer', p:'n',  m:'người sử dụng lao động'},
+        {w:'staff',    p:'n',  m:'đội ngũ nhân viên'},
+      ],
+      trans:'"Đó là một chuyến đi dài, nhưng là một phần cần thiết trong <u>công việc</u> của tôi."',
+      ok:'✅ "A necessary part of my <strong>job</strong>" = một phần cần thiết trong công việc của tôi. Cụm "part of one\'s job" là fixed phrase rất phổ biến trong tiếng Anh.',
+      no:'❌ Loại <strong>commute</strong>: đã dùng ở câu 1; "part of my commute" nghe không tự nhiên. Loại <strong>firm/employer/staff</strong>: không thể là "a necessary part of my firm/employer/staff".',
+    }
+  },
+  { id:3, sec:1, blankId:'b3',
+    sent:'I work as a marketing executive in a large advertising <span class="qblank">___</span>.',
+    ans:'firm',
+    opts:['commute','job','firm','employer','staff'],
+    exp:{
+      vocab:[
+        {w:'commute',  p:'v/n',m:'đi làm hàng ngày'},
+        {w:'job',      p:'n',  m:'công việc'},
+        {w:'firm',     p:'n',  m:'công ty chuyên ngành (luật, quảng cáo, tài chính)'},
+        {w:'employer', p:'n',  m:'người sử dụng lao động'},
+        {w:'staff',    p:'n',  m:'đội ngũ nhân viên'},
+      ],
+      trans:'"Tôi làm việc với tư cách giám đốc marketing tại một <u>công ty</u> quảng cáo lớn."',
+      ok:'✅ "Advertising <strong>firm</strong>" = công ty quảng cáo. Từ <em>firm</em> đặc trưng dùng cho công ty chuyên ngành: law firm (công ty luật), advertising firm (công ty quảng cáo), accounting firm (công ty kế toán).',
+      no:'❌ Loại <strong>employer</strong>: bạn không làm việc "in an advertising employer". Loại <strong>staff</strong>: bạn không làm việc "in the staff" — staff là tập thể người. Loại <strong>job/commute</strong>: không phải từ chỉ tổ chức.',
+    }
+  },
+  { id:4, sec:1, blankId:'b4',
+    sent:'My <span class="qblank">___</span> is very supportive.',
+    ans:'employer',
+    opts:['commute','job','firm','employer','staff'],
+    exp:{
+      vocab:[
+        {w:'commute',  p:'v/n',m:'đi làm hàng ngày'},
+        {w:'job',      p:'n',  m:'công việc'},
+        {w:'firm',     p:'n',  m:'công ty'},
+        {w:'employer', p:'n',  m:'người sử dụng lao động (sếp / công ty)'},
+        {w:'staff',    p:'n',  m:'đội ngũ nhân viên (tập thể)'},
+      ],
+      trans:'"<u>Người sử dụng lao động</u> của tôi rất hỗ trợ."',
+      ok:'✅ "My <strong>employer</strong> is supportive" = sếp/công ty của tôi rất hỗ trợ. Người kể chuyện là nhân viên → nói về người thuê mình = employer.',
+      no:'❌ Loại <strong>staff</strong>: "staff" = nhân viên; người kể là nhân viên nên không hợp lý khi nói "my staff is supportive" (hàm ý người kể là cấp trên quản lý nhân viên). Loại <strong>firm/job/commute</strong>: không dùng "supportive" cho công ty/công việc/chuyến đi làm.',
+    }
+  },
+  { id:5, sec:1, blankId:'b5',
+    sent:'I feel like a valued member of the <span class="qblank">___</span>.',
+    ans:'staff',
+    opts:['commute','job','firm','employer','staff'],
+    exp:{
+      vocab:[
+        {w:'commute',  p:'v/n',m:'đi làm hàng ngày'},
+        {w:'job',      p:'n',  m:'công việc'},
+        {w:'firm',     p:'n',  m:'công ty'},
+        {w:'employer', p:'n',  m:'người sử dụng lao động'},
+        {w:'staff',    p:'n (coll.)', m:'đội ngũ nhân viên (danh từ tập thể)'},
+      ],
+      trans:'"Tôi cảm thấy mình là một thành viên có giá trị trong <u>đội ngũ nhân viên</u>."',
+      ok:'✅ "A member of the <strong>staff</strong>" là fixed phrase = thành viên trong đội ngũ nhân viên. "Staff" dùng như danh từ tập thể (collective noun) chỉ toàn thể nhân viên.',
+      no:'❌ Loại <strong>employer</strong>: "a member of the employer" sai về nghĩa và ngữ pháp. Loại <strong>firm</strong>: "firm" đã dùng ở câu 3. Loại <strong>job/commute</strong>: không thể là "member of a job/commute".',
+    }
+  },
+  // ── PASSAGE 2 ──────────────────────────────────────────
+  { id:6, sec:2, blankId:'b6',
+    sent:'At my current office, I receive a competitive monthly <span class="qblank">___</span>.',
+    ans:'salary',
+    opts:['salary','overtime','promotion','pension','retire'],
+    exp:{
+      vocab:[
+        {w:'salary',    p:'n',  m:'lương (trả theo tháng/năm)'},
+        {w:'overtime',  p:'n',  m:'làm thêm giờ; tiền phụ cấp thêm giờ'},
+        {w:'promotion', p:'n',  m:'sự thăng chức'},
+        {w:'pension',   p:'n',  m:'lương hưu; quỹ hưu trí'},
+        {w:'retire',    p:'v',  m:'nghỉ hưu, về hưu'},
+      ],
+      trans:'"Tại văn phòng hiện tại, tôi nhận được mức <u>lương</u> hàng tháng cạnh tranh."',
+      ok:'✅ "Competitive monthly <strong>salary</strong>" = mức lương tháng cạnh tranh (hấp dẫn). Đây là collocation chuẩn trong văn phong kinh doanh tiếng Anh.',
+      no:'❌ Loại <strong>overtime</strong>: "monthly overtime" không phải collocation tự nhiên. Loại <strong>pension</strong>: lương hưu chỉ nhận sau khi nghỉ hưu. Loại <strong>retire</strong>: là động từ, không đứng sau "competitive monthly". Loại <strong>promotion</strong>: thăng chức không "nhận theo tháng".',
+    }
+  },
+  { id:7, sec:2, blankId:'b7',
+    sent:'If I stay late to finish a project, I can earn <span class="qblank">___</span> pay.',
+    ans:'overtime',
+    opts:['salary','overtime','promotion','pension','retire'],
+    exp:{
+      vocab:[
+        {w:'salary',    p:'n',  m:'lương cơ bản'},
+        {w:'overtime',  p:'n/adj',m:'làm thêm giờ; phụ cấp thêm giờ'},
+        {w:'promotion', p:'n',  m:'thăng chức'},
+        {w:'pension',   p:'n',  m:'lương hưu'},
+        {w:'retire',    p:'v',  m:'nghỉ hưu'},
+      ],
+      trans:'"Nếu tôi ở lại muộn để hoàn thành dự án, tôi có thể kiếm được tiền <u>làm thêm giờ</u>."',
+      ok:'✅ "<strong>Overtime</strong> pay" = tiền/phụ cấp làm thêm giờ là collocation cố định. "Stay late" → làm thêm giờ → "overtime pay": logic nhân-quả rất rõ.',
+      no:'❌ Loại <strong>salary pay</strong>: pleonasm (thừa nghĩa) — salary đã có nghĩa là "pay" rồi. Loại <strong>promotion pay / pension pay / retire pay</strong>: không phải collocation tồn tại trong tiếng Anh.',
+    }
+  },
+  { id:8, sec:2, blankId:'b8',
+    sent:'My goal is to work hard and get a <span class="qblank">___</span> to a managerial position next year.',
+    ans:'promotion',
+    opts:['salary','overtime','promotion','pension','retire'],
+    exp:{
+      vocab:[
+        {w:'salary',    p:'n',  m:'lương'},
+        {w:'overtime',  p:'n',  m:'làm thêm giờ'},
+        {w:'promotion', p:'n',  m:'sự thăng chức lên vị trí cao hơn'},
+        {w:'pension',   p:'n',  m:'lương hưu'},
+        {w:'retire',    p:'v',  m:'nghỉ hưu'},
+      ],
+      trans:'"Mục tiêu của tôi là làm việc chăm chỉ và được <u>thăng chức</u> lên vị trí quản lý vào năm tới."',
+      ok:'✅ "Get a <strong>promotion</strong>" = được thăng chức là fixed phrase. "Promotion to a managerial position" = thăng lên vị trí quản lý — giới từ <em>to</em> chỉ đích đến của thăng tiến.',
+      no:'❌ Loại <strong>retire</strong>: là động từ, không dùng sau "get a ___". Loại <strong>salary/overtime/pension</strong>: bạn không "get a salary/overtime/pension to a position" — cả nghĩa lẫn cấu trúc đều sai.',
+    }
+  },
+  { id:9, sec:2, blankId:'b9',
+    sent:'This would allow me to save more money for my <span class="qblank">___</span>.',
+    ans:'pension',
+    opts:['salary','overtime','promotion','pension','retire'],
+    exp:{
+      vocab:[
+        {w:'salary',    p:'n',  m:'lương tháng'},
+        {w:'overtime',  p:'n',  m:'tiền làm thêm giờ'},
+        {w:'promotion', p:'n',  m:'thăng chức'},
+        {w:'pension',   p:'n',  m:'quỹ hưu trí; khoản tiền hưu trí tích lũy'},
+        {w:'retire',    p:'v',  m:'nghỉ hưu'},
+      ],
+      trans:'"Điều này sẽ cho phép tôi tiết kiệm thêm tiền cho <u>quỹ hưu trí</u> của mình."',
+      ok:'✅ "Save money for my <strong>pension</strong>" = tiết kiệm tiền cho quỹ hưu trí. Câu kế tiếp nói về "retire at 65" → người nói đang lên kế hoạch hưu → tiết kiệm cho pension là hoàn toàn hợp lý.',
+      no:'❌ Loại <strong>salary</strong>: bạn không "save money for your salary" — lương là tiền bạn nhận, không phải tiết kiệm cho nó. Loại <strong>retire</strong>: là động từ, không đứng sau "for my". Loại <strong>overtime/promotion</strong>: không tiết kiệm tiền "cho" làm thêm giờ hay thăng chức.',
+    }
+  },
+  { id:10, sec:2, blankId:'b10',
+    sent:'...so that I can live comfortably when I finally <span class="qblank">___</span> at age 65.',
+    ans:'retire',
+    opts:['salary','overtime','promotion','pension','retire'],
+    exp:{
+      vocab:[
+        {w:'salary',    p:'n',  m:'lương tháng'},
+        {w:'overtime',  p:'n',  m:'tiền làm thêm giờ'},
+        {w:'promotion', p:'n',  m:'thăng chức'},
+        {w:'pension',   p:'n',  m:'lương hưu'},
+        {w:'retire',    p:'v',  m:'nghỉ hưu, về hưu'},
+      ],
+      trans:'"...để tôi có thể sống thoải mái khi cuối cùng tôi <u>nghỉ hưu</u> ở tuổi 65."',
+      ok:'✅ Sau "when I finally ___" cần động từ (verb). Chỉ duy nhất <strong>retire</strong> là động từ trong word bank. "Retire at age 65" = nghỉ hưu lúc 65 tuổi — rất tự nhiên và phổ biến.',
+      no:'❌ Loại <strong>salary, overtime, promotion, pension</strong>: tất cả là danh từ — không thể đứng vào vị trí động từ sau "when I finally ___".',
+    }
+  },
+  // ── PASSAGE 3 ──────────────────────────────────────────
+  { id:11, sec:3, blankId:'b11',
+    sent:'The local factory recently had to <span class="qblank">___</span> fifty workers.',
+    ans:'make redundant',
+    opts:['make redundant','employees','resign','business','earn'],
+    exp:{
+      vocab:[
+        {w:'make redundant', p:'v phr',m:'cho thôi việc do cắt giảm nhân sự (không phải lỗi nhân viên)'},
+        {w:'employees',      p:'n pl', m:'nhân viên (số nhiều)'},
+        {w:'resign',         p:'v',    m:'tự nguyện từ chức'},
+        {w:'business',       p:'n',    m:'kinh doanh; doanh nghiệp'},
+        {w:'earn',           p:'v',    m:'kiếm được (tiền, thu nhập)'},
+      ],
+      trans:'"Nhà máy địa phương gần đây đã phải <u>cho thôi việc</u> năm mươi công nhân."',
+      ok:'✅ "Had to <strong>make redundant</strong> fifty workers" = phải cho thôi việc 50 công nhân. Đây là cụm động từ (phrasal verb) đặc thù: sa thải do cắt giảm, không phải lỗi nhân viên. Câu kế xác nhận "through no fault of their own".',
+      no:'❌ Loại <strong>resign</strong>: resign = tự từ chức (intransitive), không có tân ngữ trực tiếp; không nói "resign fifty workers". Loại <strong>earn</strong>: không hợp nghĩa — earn = kiếm tiền. Loại <strong>employees/business</strong>: là danh từ.',
+    }
+  },
+  { id:12, sec:3, blankId:'b12',
+    sent:'It was a difficult time for the <span class="qblank">___</span> who lost their positions through no fault of their own.',
+    ans:'employees',
+    opts:['make redundant','employees','resign','business','earn'],
+    exp:{
+      vocab:[
+        {w:'make redundant', p:'v phr',m:'cho thôi việc'},
+        {w:'employees',      p:'n pl', m:'nhân viên (số nhiều, chỉ người)'},
+        {w:'resign',         p:'v',    m:'từ chức'},
+        {w:'business',       p:'n',    m:'kinh doanh'},
+        {w:'earn',           p:'v',    m:'kiếm tiền'},
+      ],
+      trans:'"Đó là thời điểm khó khăn cho những <u>nhân viên</u> mất việc không phải do lỗi của họ."',
+      ok:'✅ "For the <strong>employees</strong> who lost their positions" = cho những nhân viên mất việc. Danh từ số nhiều chỉ người — hợp với đại từ "their" và mệnh đề quan hệ "who".',
+      no:'❌ Loại <strong>make redundant</strong>: cụm động từ, không dùng làm danh từ. Loại <strong>resign/earn</strong>: là động từ, không đứng sau "for the ___". Loại <strong>business</strong>: "for the business who..." sai — business không dùng đại từ "their" theo cách này.',
+    }
+  },
+  { id:13, sec:3, blankId:'b13',
+    sent:'One worker decided to <span class="qblank">___</span> from his part-time role earlier.',
+    ans:'resign',
+    opts:['make redundant','employees','resign','business','earn'],
+    exp:{
+      vocab:[
+        {w:'make redundant', p:'v phr',m:'cho thôi việc (bị)'},
+        {w:'employees',      p:'n pl', m:'nhân viên'},
+        {w:'resign',         p:'v',    m:'tự nguyện từ chức khỏi vị trí'},
+        {w:'business',       p:'n',    m:'kinh doanh'},
+        {w:'earn',           p:'v',    m:'kiếm tiền'},
+      ],
+      trans:'"Một công nhân quyết định <u>từ chức</u> khỏi vai trò bán thời gian của mình sớm hơn."',
+      ok:'✅ "Decided to <strong>resign</strong> from his role" = quyết định từ chức khỏi vị trí. "Resign from" là cụm cố định. Người công nhân này CHỦ ĐỘNG nghỉ (không bị sa thải) để bắt đầu kinh doanh riêng.',
+      no:'❌ Loại <strong>make redundant</strong>: không nói "decided to make redundant from..." — sai cả cấu trúc lẫn nghĩa (make redundant là bị/bị buộc nghỉ). Loại <strong>earn</strong>: "decided to earn from his role" vô nghĩa. Loại <strong>employees/business</strong>: là danh từ.',
+    }
+  },
+  { id:14, sec:3, blankId:'b14',
+    sent:'He decided to resign earlier to start his own <span class="qblank">___</span>.',
+    ans:'business',
+    opts:['make redundant','employees','resign','business','earn'],
+    exp:{
+      vocab:[
+        {w:'make redundant', p:'v phr',m:'cho thôi việc'},
+        {w:'employees',      p:'n pl', m:'nhân viên'},
+        {w:'resign',         p:'v',    m:'từ chức'},
+        {w:'business',       p:'n',    m:'doanh nghiệp; hoạt động kinh doanh'},
+        {w:'earn',           p:'v',    m:'kiếm tiền'},
+      ],
+      trans:'"Anh ấy quyết định từ chức sớm hơn để bắt đầu <u>kinh doanh</u> riêng."',
+      ok:'✅ "Start his own <strong>business</strong>" = bắt đầu kinh doanh riêng là fixed phrase cực kỳ phổ biến. "Own business" = doanh nghiệp của riêng mình.',
+      no:'❌ Loại <strong>resign/earn</strong>: là động từ, không đứng sau "his own ___". Loại <strong>make redundant</strong>: cụm động từ, không dùng làm danh từ. Loại <strong>employees</strong>: "start his own employees" — sai nghĩa hoàn toàn.',
+    }
+  },
+  { id:15, sec:3, blankId:'b15',
+    sent:'He hopes to <span class="qblank">___</span> enough money to support his family while doing something he loves.',
+    ans:'earn',
+    opts:['make redundant','employees','resign','business','earn'],
+    exp:{
+      vocab:[
+        {w:'make redundant', p:'v phr',m:'cho thôi việc'},
+        {w:'employees',      p:'n pl', m:'nhân viên'},
+        {w:'resign',         p:'v',    m:'từ chức'},
+        {w:'business',       p:'n',    m:'kinh doanh'},
+        {w:'earn',           p:'v',    m:'kiếm được (tiền/thu nhập)'},
+      ],
+      trans:'"Anh ấy hy vọng <u>kiếm</u> đủ tiền để nuôi sống gia đình trong khi làm điều mình yêu thích."',
+      ok:'✅ "Hopes to <strong>earn</strong> enough money" = hy vọng kiếm đủ tiền. "Earn money/income" là collocation chuẩn. Sau "hopes to" cần động từ nguyên mẫu — "earn" là lựa chọn duy nhất vừa là động từ vừa hợp nghĩa.',
+      no:'❌ Loại <strong>resign</strong>: tuy là động từ nhưng "resign money" sai — resign là intransitive verb (không có tân ngữ thẳng). Loại <strong>make redundant</strong>: "make redundant enough money" sai cả nghĩa lẫn cấu trúc. Loại <strong>employees/business</strong>: là danh từ.',
+    }
+  }
+];
+
+/* ============================================================
+   STATE
+============================================================ */
+let answered = {}; // { id: { ok: bool } }
+let timeLeft = 600, timerRunning = false, timerStarted = false, timerInterval = null;
+
+/* ============================================================
+   SHUFFLE
+============================================================ */
+function shuffle(a) {
+  const r=[...a];
+  for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}
+  return r;
+}
+
+/* ============================================================
+   RENDER
+============================================================ */
+function render() {
+  const c = document.getElementById('qContainer');
+  const SEC = {
+    1:'✏️ Phần 1 – Daily Working Life &nbsp;(Câu 1–5)',
+    2:'✏️ Phần 2 – Rewards &amp; Future Planning &nbsp;(Câu 6–10)',
+    3:'✏️ Phần 3 – Changes in the Workplace &nbsp;(Câu 11–15)'
+  };
+  let html='', curSec=0;
+
+  QS.forEach(q => {
+    if(q.sec!==curSec){ curSec=q.sec; html+=`<div class="sec-hdr">${SEC[curSec]}</div>`; }
+
+    const ops = shuffle(q.opts).map(o =>
+      `<button class="opt-btn" data-qid="${q.id}" data-opt="${o.replace(/"/g,'&quot;')}" onclick="pick(${q.id},this)">${o}</button>`
+    ).join('');
+
+    html+=`
+    <div class="qcard" id="qc${q.id}">
+      <span class="q-num">Câu ${q.id}</span>
+      <div class="q-sent">${q.sent}</div>
+      <div class="opts" id="opts${q.id}">${ops}</div>
+      <div class="exp-box" id="exp${q.id}"></div>
+    </div>`;
+  });
+
+  c.innerHTML = html;
+}
+
+/* ============================================================
+   PICK ANSWER
+============================================================ */
+function pick(id, btn) {
+  if(answered[id]) return;
+  const q = QS.find(x=>x.id===id);
+  const sel = btn.dataset.opt;
+  const ok  = sel === q.ans;
+  answered[id] = { ok };
+
+  // style all buttons
+  document.querySelectorAll(`[data-qid="${id}"]`).forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.opt===q.ans) b.classList.add('correct');
+    else if(b.dataset.opt===sel && !ok) b.classList.add('wrong');
+  });
+
+  // fill blank in left panel
+  const bl = document.getElementById(q.blankId);
+  if(bl){ bl.textContent=q.ans; bl.classList.add('filled'); }
+
+  // show explanation
+  showExp(q);
+
+  // sound + confetti
+  if(ok){ playOk(); spawnConf(24, window.innerWidth*0.75); }
+  else  { playFail(); }
+
+  // update progress
+  updatePg();
+}
+
+/* ============================================================
+   EXPLANATION
+============================================================ */
+function showExp(q) {
+  const e = q.exp;
+  const rows = e.vocab.map(v=>`<div class="vocab-row"><strong>${v.w}</strong><em>(${v.p})</em>: ${v.m}</div>`).join('');
+  document.getElementById(`exp${q.id}`).innerHTML=`
+    <h4>📝 Phân Tích Chi Tiết</h4>
+    <strong style="font-size:0.76rem;color:#7c3aed;">1️⃣ Phân tích 5 đáp án:</strong>
+    <div style="margin:5px 0 4px">${rows}</div>
+    <div class="trans-line">2️⃣ Dịch câu: ${e.trans}</div>
+    <div class="why-ok">3️⃣ Tại sao chọn "<strong>${q.ans.toUpperCase()}</strong>"?<br>${e.ok}</div>
+    <div class="why-no">4️⃣ Tại sao loại các đáp án khác?<br>${e.no}</div>
+  `;
+  document.getElementById(`exp${q.id}`).classList.add('show');
+}
+
+/* ============================================================
+   PROGRESS
+============================================================ */
+function updatePg() {
+  const done = Object.keys(answered).length;
+  const cor  = Object.values(answered).filter(a=>a.ok).length;
+  document.getElementById('pgBar').style.width = (done/QS.length*100)+'%';
+  document.getElementById('liveScore').textContent   = done;
+  document.getElementById('liveCorrect').textContent = cor;
+}
+
+/* ============================================================
+   TRANSLATION TOGGLE
+============================================================ */
+function toggleTrans(id, btn) {
+  const b = document.getElementById(id);
+  if(b.classList.contains('show')){
+    b.classList.remove('show');
+    btn.innerHTML='🌟 Mở dịch đoạn này';
+  } else {
+    b.classList.add('show');
+    btn.innerHTML='🔼 Đóng bản dịch';
+  }
+}
+
+/* ============================================================
+   TIMER
+============================================================ */
+function startTimer() {
+  if(timerStarted) return;
+  timerStarted=true; timerRunning=true;
+  document.getElementById('btnStart').style.display='none';
+  document.getElementById('timerDisp').classList.add('show');
+  document.getElementById('btnPause').classList.add('show');
+  timerInterval=setInterval(()=>{
+    if(!timerRunning) return;
+    timeLeft--;
+    const m=Math.floor(timeLeft/60), s=timeLeft%60;
+    const d=document.getElementById('timerDisp');
+    d.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(timeLeft<=60) d.classList.add('urgent');
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      document.getElementById('timerMsg').classList.add('show');
+    }
+  },1000);
+}
+function togglePause(){
+  timerRunning=!timerRunning;
+  document.getElementById('btnPause').textContent=timerRunning?'⏸️ Tạm dừng':'▶️ Tiếp tục';
+}
+
+/* ============================================================
+   SUBMIT
+============================================================ */
+function submitQuiz(){
+  const tot=QS.length;
+  const cor=Object.values(answered).filter(a=>a.ok).length;
+  const bad=tot-cor;
+  const pct=Math.round(cor/tot*100);
+
+  // reveal unanswered
+  QS.forEach(q=>{
+    if(!answered[q.id]){
+      const bl=document.getElementById(q.blankId);
+      if(bl){bl.textContent=`[${q.ans}]`;bl.classList.add('filled');}
+      showExp(q);
+    }
+  });
+
+  document.getElementById('sCor').textContent=cor;
+  document.getElementById('sWrg').textContent=bad;
+  document.getElementById('sPct').textContent=pct+'%';
+  document.getElementById('mScore').textContent=`${cor}/${tot}`;
+
+  let emoji,title,msg;
+  if(pct===100){emoji='🏆';title='THIÊN TÀI! Xuất sắc tuyệt vời!';msg='Bạn đã trả lời đúng TẤT CẢ 15 câu! Bạn thực sự là một ngôi sao từ vựng Tiếng Anh. Hãy tiếp tục phát huy nhé! 🌟';}
+  else if(pct>=80){emoji='🌟';title='Làm tốt lắm! Gần hoàn hảo rồi!';msg='Kết quả rất ấn tượng! Bạn đã nắm vững phần lớn từ vựng về nghề nghiệp. Xem lại những câu sai và phần giải thích để hoàn thiện nhé!';}
+  else if(pct>=60){emoji='👍';title='Khá tốt! Cố lên nữa nhé!';msg='Bạn hiểu được những từ vựng cơ bản. Hãy ôn luyện thêm qua phần giải thích chi tiết và bảng Glossary để nắm chắc hơn!';}
+  else if(pct>=40){emoji='💪';title='Đang tiến bộ! Đừng nản lòng!';msg='Bạn đang trên đà học tốt. Đọc lại bài đọc, phần dịch và giải thích, rồi thử làm lại nhé — lần sau chắc chắn tốt hơn!';}
+  else            {emoji='📚';title='Cần ôn luyện thêm nhé!';msg='Đừng lo! Hãy đọc kỹ Bảng Từ Vựng (Glossary) và phần "Bản dịch đầy đủ" của mỗi đoạn. Làm nhiều lần, từ vựng sẽ thấm dần thôi!';}
+
+  document.getElementById('mEmoji').textContent=emoji;
+  document.getElementById('mTitle').textContent=title;
+  document.getElementById('mMsg').textContent=msg;
+  document.getElementById('resultsModal').classList.add('show');
+
+  if(pct>=80) for(let i=0;i<6;i++) setTimeout(()=>spawnConf(30,window.innerWidth*(0.2+Math.random()*0.6)),i*220);
+}
+
+/* ============================================================
+   SOUNDS (Web Audio API)
+============================================================ */
+function playOk(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    [[523.25,0],[659.25,0.12],[783.99,0.24]].forEach(([f,t])=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0.28,ctx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+t+0.32);
+      o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+0.32);
+    });
+  }catch(e){}
+}
+function playFail(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    [[380,0],[290,0.14],[230,0.28]].forEach(([f,t])=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.type='sawtooth';o.frequency.value=f;
+      g.gain.setValueAtTime(0.18,ctx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+t+0.22);
+      o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+0.22);
+    });
+  }catch(e){}
+}
+
+/* ============================================================
+   CONFETTI
+============================================================ */
+const CF_COLORS=['#FF4757','#FDCB6E','#00D26A','#4A00E0','#00C9A7','#FF6B81','#a78bfa','#f97316'];
+function spawnConf(n, cx){
+  for(let i=0;i<n;i++){
+    const el=document.createElement('div');
+    el.className='cpce';
+    el.style.cssText=`
+      left:${cx+(Math.random()-.5)*220}px;
+      top:${window.innerHeight*0.15}px;
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      background:${CF_COLORS[Math.floor(Math.random()*CF_COLORS.length)]};
+      --dur:${1.1+Math.random()*0.8}s;
+      --delay:${Math.random()*0.35}s;
+    `;
+    document.body.appendChild(el);
+    el.addEventListener('animationend',()=>el.remove());
+  }
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+render();
+</script>
+</body>
+</html>
